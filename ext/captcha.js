@@ -53,12 +53,14 @@ async function open(job) {
 function prepare(c) {
   if (document.getElementById('jd-captcha')) return false;
   const el = (t, text, css) => { const e = document.createElement(t); e.textContent = text; e.style.cssText = css; return e; };
-  const b = document.createElement('body'); b.style.cssText = 'margin:0;padding:20px;font:15px/1.5 system-ui,sans-serif;background:#fff;color:#1d1d1f';
+  const b = document.createElement('body'); b.style.cssText = 'margin:0;font:14px/1.5 Arial,Helvetica,sans-serif;background:#dbf5fb;color:#18383f';
   const box = document.createElement('div'); box.id = 'jd-captcha'; box.style.minHeight = '90px';
-  const msg = el('p', 'Lädt …', 'color:#5f6368'); msg.id = 'jd-text';
-  const skip = el('button', 'Überspringen', 'font:inherit;padding:6px 14px');
+  const msg = el('p', 'Lädt …', 'color:#4d666c'); msg.id = 'jd-text';
+  const skip = el('button', 'Überspringen', 'font:inherit;padding:5px 12px;border:1px solid #9a9a9a;border-radius:3px;background:linear-gradient(#fdfdfd,#e3e3e3);color:#18383f;cursor:pointer');
   skip.onclick = e => { if (e.isTrusted) chrome.runtime.sendMessage({ type: 'captchaSkip' }); };
-  b.append(el('h1', `Captcha für ${c.hoster}`, 'font-size:19px;margin:0 0 4px'), el('p', 'Löse das Captcha, dann lädt JDownloader weiter.', 'margin:0 0 16px'), box, msg, skip);
+  const main = el('div', '', 'padding:16px 12px'), bar = el('div', '', 'padding:6px 12px;background:#18383f;color:#cfeaf0;font-size:16px;font-weight:bold;font-style:italic');
+  bar.append(el('span', 'Links an', 'color:#f3b91c'), ' JDownloader'); b.append(bar, main);
+  main.append(el('h1', `Captcha für ${c.hoster}`, 'font-size:18px;margin:0 0 4px'), el('p', 'Löse das Captcha, dann lädt JDownloader weiter.', 'margin:0 0 16px'), box, msg, skip);
   document.documentElement.replaceChildren(document.createElement('head'), b);
   document.title = 'Captcha für JDownloader';
   document.addEventListener('jd-captcha', e => {
