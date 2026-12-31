@@ -1,0 +1,23 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>JDownloader – Einstellungen</title><link rel="stylesheet" href="style.css">
+<body class="seite"><h1>Links an JDownloader</h1><p id="meldung" class="leise" role="status"></p>
+<form id="anmelden" hidden><p>Melde dich mit deinem MyJDownloader-Konto an, demselben wie auf my.jdownloader.org.</p>
+<label>E-Mail<input id="email" type="email" autocomplete="username" required></label>
+<label>Passwort<input id="passwort" type="password" autocomplete="current-password" required></label>
+<p class="leise">Das Passwort wird nicht gespeichert, nur daraus berechnete Schlüssel. Auch sie geben Zugriff auf das Konto, daher nur auf eigenen PCs anmelden.</p>
+<button class="haupt">Anmelden</button></form>
+<div id="angemeldet" hidden><p>Angemeldet als <strong id="konto"></strong></p>
+<label>JDownloader<select id="geraet"></select></label>
+<label class="zeile"><input type="checkbox" id="autostart"> Gesendete Links sofort herunterladen</label>
+<label class="zeile"><input type="checkbox" id="cnl"> Click’n’Load verwenden</label>
+<label class="zeile"><input type="checkbox" id="cap"> Captchas aus JDownloader in Chrome lösen</label>
+<label class="zeile" id="capmehr"><input type="checkbox" id="capauto"> Captcha-Fenster automatisch öffnen, sonst nur eine Meldung</label>
+<h2>Click’n’Load ohne Nachfrage</h2><ul id="seiten"></ul>
+<h2>Chrome-Downloads</h2>
+<label class="zeile"><input type="checkbox" id="dl"> Downloads an JDownloader übergeben</label>
+<div id="dlmehr"><label>Ab Größe (MB)<input id="dlmin" type="number" min="0" step="1"></label>
+<label class="zeile"><input type="checkbox" id="dlstart"> Übergebene Downloads sofort starten</label>
+<label>Ausnahmen, eine Seite pro Zeile<textarea id="dlaus" placeholder="mail.google.com" spellcheck="false"></textarea></label>
+<p class="leise">Dateien, die eine Anmeldung brauchen oder deren Größe unbekannt ist, lädt Chrome selbst. Private Google-Drive-Dateien gehen nur an JDownloader, wenn dort ein gültiges Google-Konto eingerichtet ist.</p></div>
+<h2>Letzte Downloads</h2><ul id="dllog"></ul>
+<p><button id="abmelden">Abmelden</button></p></div>
+<script type="module" src="options.js"></script></body></html>

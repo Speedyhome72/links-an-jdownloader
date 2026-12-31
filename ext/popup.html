@@ -1,0 +1,13 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>JDownloader</title><link rel="stylesheet" href="style.css">
+<body class="popup">
+<div class="reihe"><strong id="geraet">JDownloader</strong><span id="tempo" class="leise"></span><button id="einstellungen" class="rechts">Einstellungen</button></div>
+<p id="meldung" class="leise" role="status">Verbinde …</p>
+<div id="captchas" hidden><h2>Captchas</h2><ul id="capliste"></ul></div>
+<form id="neu"><textarea id="text" aria-label="Links" placeholder="Links hier einfügen"></textarea>
+<label class="zeile"><input type="checkbox" id="autostart"> Sofort herunterladen</label>
+<button class="haupt">Hinzufügen</button></form>
+<div id="steuerung" hidden>
+<h2>Downloads</h2><div class="reihe"><button id="start">Start</button><button id="pause">Pause</button><button id="stop">Stopp</button></div>
+<ul id="liste"></ul>
+<div id="sammler" hidden><h2>Linksammler</h2><div class="reihe"><span id="sammlertext" class="leise"></span><button id="alle" class="rechts">Alle starten</button></div></div>
+</div><script type="module" src="popup.js"></script></body></html>
