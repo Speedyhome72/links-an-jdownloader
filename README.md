@@ -41,3 +41,7 @@ Nicht unterstützt werden Cloudflare Turnstile und CutCaptcha, weil JDownloader 
 
 - Dateien, die eine Anmeldung im Browser brauchen oder deren Größe unbekannt ist, lädt Chrome selbst.
 - Das alte Click'n'Load-Format mit DLC-Daten wird nicht unterstützt.
+
+## Lizenz
+
+[MIT](LICENSE)
